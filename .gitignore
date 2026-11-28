@@ -4,7 +4,7 @@ __pycache__/
 .env
 *.egg-info/
 
-# Personal notes and the AI-generated literature review stay out of the public repo
+# Local notes
 CAUTIONS.md
 lit-review/
 application/
