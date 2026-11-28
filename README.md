@@ -214,7 +214,3 @@ data/               generated items (main set and replication set)
 logs/               Inspect logs per run
 results/            per-run CSV and figure, report.md, spend.json
 ```
-
-## How this was built
-
-Claude Code wrote the code under my direction. I chose the design at each decision point, read the scorer before any paid run, and approved every paid run on its printed cost estimate.
