@@ -7,6 +7,7 @@ import pytest
 from pipeline.analysis import (
     _complete,
     _components,
+    _snr,
     describe_effects,
     nuisance_spread,
     paired_effect,
@@ -183,3 +184,14 @@ def test_signal_to_noise_with_noise_removed_spread() -> None:
     rng = np.random.default_rng(0)
     snr = signal_to_noise(rows, "neutral", "incentive", rng, "component")
     assert snr.estimate == pytest.approx(0.5 / math.sqrt(0.5))
+
+
+def test_signal_to_noise_zero_spread_keeps_the_sign() -> None:
+    low, high = np.zeros((2, 3)), np.ones((2, 3))
+
+    def no_spread(_: np.ndarray) -> float:
+        return 0.0
+
+    assert _snr(high, low, no_spread) == math.inf
+    assert _snr(low, high, no_spread) == -math.inf
+    assert math.isnan(_snr(low, low, no_spread))

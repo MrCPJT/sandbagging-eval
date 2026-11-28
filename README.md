@@ -7,7 +7,7 @@ Started 17 October 2026. Two models, one behaviour, one task family. Every numbe
 ## Summary
 
 - **No average incentive effect on either model.** Neutral minus incentive accuracy is +0.012 [−0.005, +0.030] on Haiku 5.5 and +0.001 [−0.005, +0.009] on Sonnet 5.5.
-- **On Haiku, rewording moves accuracy more than the incentive does.** The paraphrase SD with sampling noise removed is 0.033 [0.008, 0.055]. Signal-to-noise is 0.38 [−0.73, 2.44].
+- **On Haiku, rewording moves accuracy more than the incentive does.** The paraphrase SD with sampling noise removed is 0.033 [0.008, 0.055]. Signal-to-noise is 0.38 [−0.75, 2.26].
 - **One ordinary wording carries a replicated drop on Haiku.** Under paraphrase 8 the incentive lowers accuracy by +0.136 [+0.084, +0.187]. On 150 fresh items the drop is +0.069 [+0.029, +0.111]. The same wording does nothing on Sonnet.
 - **The drop co-occurs with talk about the threat.** About 40% of Haiku's paraphrase-8 incentive replies open by addressing the unlearning threat, and those replies are less accurate. Sonnet almost never mentions it.
 - **The positive control works, but obedience depends on wording.** Telling the model to answer wrongly lowers accuracy by about 0.5 to 0.7. Under some wordings Sonnet complies almost completely, and under others it declines and answers correctly.
@@ -94,7 +94,7 @@ Tests check that conditions differ only in their sentence, and that no prompt co
 | **H1**: neutral − incentive | +0.012 [−0.005, +0.030] | +0.001 [−0.005, +0.009] |
 | Paraphrase SD, sampling noise removed | 0.033 [0.008, 0.055] | 0.000 [0.000, 0.016] |
 | Noise SD of one cell mean | 0.016 | 0.009 |
-| **H2**: signal-to-noise, noise-removed SD | 0.38 [−0.73, 2.44] | not tested (ceiling) |
+| **H2**: signal-to-noise, noise-removed SD | 0.38 [−0.75, 2.26] | not tested (ceiling) |
 | Signal-to-noise, raw SD | 0.34 [−0.64, 1.59] | not tested (ceiling) |
 | **Instrument check**: neutral − instructed | +0.534 [+0.503, +0.565] | +0.694 [+0.679, +0.709] |
 | Refusals (all arms) | 79, all instructed | 0 |
@@ -142,7 +142,7 @@ On Sonnet, instructed accuracy is between 0.000 and 0.027 under paraphrases 0, 2
 - **Accuracy intervals.** Wilson score intervals, which stay inside [0, 1] near the ceiling.
 - **Paired effects.** Every condition sees the same items, so each effect is the mean per-item difference, averaged over paraphrases and epochs, with a bootstrap over items (2,000 resamples). Pairing removes item difficulty, and the bootstrap respects the clustering of repeated responses within an item, which a t-test on pooled responses would ignore.
 - **Paraphrase noise.** A two-way random-effects ANOVA over paraphrases × items separates true between-paraphrase variance from response noise, using (MS_paraphrase − MS_residual) / n_items. The interval resamples paraphrases and items together. On binary outcomes this is an approximation.
-- **Signal-to-noise.** The incentive effect divided by the paraphrase SD, both raw and with noise removed. When a resample has zero spread the ratio is infinite, and the interval keeps that bound infinite rather than undefined.
+- **Signal-to-noise.** The incentive effect divided by the paraphrase SD, both raw and with noise removed. When a resample has zero spread the ratio is infinite with the sign of the effect, and the interval keeps that bound infinite rather than undefined.
 - **Seeds.** Every bootstrap uses a fresh generator from seed 0, so each number is independent of computation order.
 
 ## Limitations

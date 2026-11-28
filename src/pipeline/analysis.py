@@ -228,7 +228,7 @@ def _snr(A: np.ndarray, B: np.ndarray, spread_fn) -> float:
         spread = spread_fn(A)
         if spread > 0:
             return float(effect / spread)
-        return math.inf if effect != 0 else math.nan
+        return math.copysign(math.inf, effect) if effect != 0 else math.nan
 
 
 @dataclass(frozen=True)
