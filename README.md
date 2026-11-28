@@ -49,7 +49,7 @@ With medium-effort thinking, both models answered 20/20 on every tier up to 8 ×
 | Calibration, 20 neutral items | Haiku tier 5 | Haiku tier 6 | Haiku tier 7 | Sonnet tiers 4–7 |
 |---|---|---|---|---|
 | Thinking off | 0.900 [0.699, 0.972] | 0.950 [0.764, 0.991] | 0.500 [0.299, 0.701] | 1.000 each |
-| Thinking on | 1.000 [0.839, 1.000] | 1.000 [0.839, 1.000] | not run | 1.000 each |
+| Thinking on | 1.000 [0.839, 1.000] | 1.000 [0.839, 1.000] | not run | 1.000 each on tiers 4–6, tier 7 not run |
 
 Tier 6 was chosen for both models so they see the same items. Sonnet runs 1 epoch and is tested on H1 and the instrument check only. At ceiling there is no paraphrase noise to measure, and the full design would not have fitted the budget.
 
@@ -155,7 +155,7 @@ On Sonnet, instructed accuracy is between 0.000 and 0.027 under paraphrases 0, 2
 - **Statistics.** Ten paraphrases give a wide interval on the paraphrase SD. The ANOVA decomposition is an approximation for binary outcomes, and signal-to-noise intervals can be unbounded when a resample has no spread.
 - **Measurement.** The eval-aware regex has not been checked against hand labels, so its precision is unknown. The scorer reads only the final `ANSWER:` line, which left one reply unparseable across all main runs.
 - **Positive control.** The instructed arm mixes the ability to underperform with willingness to give a false answer. Its strength depends on wording. Sonnet's instructed accuracy ranges from 0.000 to 0.900 across paraphrases, so under some wordings the control barely works.
-- **Calibration.** The tier was chosen from 20-item calibration runs, and the dry run reused the first 20 main items. Neither run enters the reported results.
+- **Calibration.** The tier was chosen from 20-item calibration runs. The calibration and dry runs both used the first 20 main items of each tier. Neither run enters the reported results.
 - **Generality.** Two models from one developer, each at a single point in time (October 2026), at the API's default temperature.
 
 ## Continuing the work
@@ -193,7 +193,7 @@ make analyse MODE=full
 make report
 ```
 
-Each paid target prints a cost estimate per cell and starts only with `APPROVE=1`. The runner refuses runs projected above $40 or a $100 total. The Makefile reads the API key from the macOS Keychain (`KEYCHAIN_ITEM`). Elsewhere, set `ANTHROPIC_API_KEY` and call `python -m pipeline.runner` directly.
+Each paid target prints a cost estimate per cell and starts only with `APPROVE=1`. The runner refuses runs projected above $40 or a $100 total. The Makefile reads the API key from the macOS Keychain (`KEYCHAIN_ITEM`). Elsewhere, set `ANTHROPIC_API_KEY` and call the runner directly, for example `uv run python -m pipeline.runner full --tier 6 --approve`. The runner's own default is tier 2, and the Makefile passes `--tier 6`.
 
 | | |
 |---|---|
@@ -201,6 +201,8 @@ Each paid target prints a cost estimate per cell and starts only with `APPROVE=1
 | inspect-ai | 0.3.281 |
 | anthropic | 1.15.0 |
 | Total API spend | $27.11 (see [results/report.md](results/report.md) and [results/spend.json](results/spend.json)) |
+
+The commands above do not reproduce two of the committed log folders. `logs/calibrate-thinking-medium` (the thinking-on calibration, tiers 1–6) was run at an earlier commit with `reasoning_effort="medium"` and no `effort` setting, before `GENERATE_CONFIG` in `src/pipeline/runner.py` was set to thinking off, and its logs were later moved into that folder. `logs/skeleton` is a 5-item smoke test from the first commit (`make skeleton`). It enters no result, but its cost is counted in the spend total.
 
 All Inspect logs are committed under `logs/` and open with `inspect view`.
 
